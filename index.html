@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Natal, Maria 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#14213d;--vinho:#a4133c;--rosa:#ffd6e0;--ouro:#ffd166;--neve:#fffaf5;--pinho:#1b7a5a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Quicksand,Verdana,sans-serif;background:linear-gradient(#14213d,#2b2d5c 35%,#5c1a44 70%,#14213d);color:var(--neve);line-height:1.8;overflow-x:hidden;text-align:center}
+h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2}
+h1{font-size:clamp(3.2rem,11vw,6.5rem);color:var(--rosa);text-shadow:0 0 25px #ff8fab88}
+h2{font-size:clamp(2.6rem,8vw,4rem);color:var(--ouro);margin-bottom:18px}
+section{max-width:820px;margin:auto;padding:55px 20px;position:relative;z-index:2}
+#neve{position:fixed;inset:0;pointer-events:none;z-index:9}
+.luzes{display:flex;justify-content:space-around;border-top:2px solid #0b1a12;position:relative;z-index:2}
+.luzes i{width:13px;height:20px;border-radius:50%;margin-top:3px;background:var(--c);box-shadow:0 0 16px 4px var(--c);animation:pisca 1.6s infinite alternate}
+.luzes i:nth-child(even){animation-delay:.8s}
+@keyframes pisca{to{opacity:.3;box-shadow:none}}
+.polaroid{width:min(330px,85vw);margin:45px auto 25px;background:var(--neve);padding:14px 14px 8px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 25px 55px #0009;position:relative;transition:transform .4s}
+.polaroid:hover{transform:rotate(1deg) scale(1.03)}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 45%;display:block}
+.polaroid p{color:var(--vinho);font-size:2.2rem}
+.polaroid::before{content:"🎀";position:absolute;top:-38px;left:50%;transform:translateX(-50%);font-size:3.6rem}
+.btn{display:inline-block;background:var(--vinho);color:#fff;border:2px solid var(--ouro);border-radius:40px;padding:13px 28px;font:700 1rem Quicksand,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px #0006;transition:transform .2s}
+.btn:hover{transform:translateY(-4px)}
+.trocar{display:block;margin:20px auto 0;background:none;border:0;color:#ffd6e0aa;text-decoration:underline;cursor:pointer;font-family:inherit}
+.carta{background:var(--neve);color:#3b1f2b;border-radius:18px;padding:35px clamp(20px,5vw,50px);text-align:left;border:6px dashed var(--vinho);box-shadow:0 20px 50px #0007;font-size:1.08rem}
+.carta p{margin-bottom:16px}
+.carta .script{font-size:2.3rem;color:var(--vinho)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#ffffff14;border:1px solid #ffffff33;border-radius:120px 120px 22px 22px;padding:35px 20px 25px}
+.card span{font-size:3rem;display:block}
+.card h3{color:var(--rosa);font-size:1.25rem;margin:6px 0}
+.arvore{display:flex;flex-direction:column;align-items:center}
+.andar{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,14px);height:74px;background:linear-gradient(#23966f,var(--pinho));clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);padding-bottom:8px}
+.andar button{font-size:1.8rem;background:none;border:0;cursor:pointer;transition:transform .2s;filter:drop-shadow(0 0 6px #ffd166)}
+.andar button:hover{transform:scale(1.35) rotate(12deg)}
+.tronco{width:55px;height:50px;background:#7b4a2e}
+.estrela{font-size:3.5rem;margin-bottom:-12px;animation:pisca 1.4s infinite alternate}
+#recado{min-height:100px;margin-top:25px;background:#0005;border:2px solid var(--ouro);border-radius:20px;padding:20px;font-size:1.15rem;font-weight:600}
+.presente{font-size:7rem;background:none;border:0;cursor:pointer;animation:balanca 1.5s infinite}
+@keyframes balanca{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-6deg)}}
+#surpresa{display:none;font-size:1.2rem}
+#surpresa.aberto{display:block}
+.cai{position:fixed;top:-50px;font-size:1.8rem;z-index:10;pointer-events:none;animation:cair 3.5s linear forwards}
+@keyframes cair{to{transform:translateY(110vh) rotate(360deg)}}
+footer{padding:40px 20px 60px;position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#neve{display:none}}
+
+.moldura-verso{font-size:1.25rem;min-height:2.4em;color:var(--ouro);font-weight:600;margin-bottom:20px}
+.poema{font-size:1.18rem;line-height:2.1;font-style:italic;background:radial-gradient(#ff8fab33,transparent 70%);padding:30px 10px}
+.poema p{margin-bottom:28px}
+.ceu{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.ceu button{width:120px;height:120px;border-radius:50%;border:1px solid #ffd16688;background:radial-gradient(#ffd16655,#14213d);color:#fff;font:700 .95rem Quicksand,sans-serif;cursor:pointer;animation:flutua 4s ease-in-out infinite}
+.ceu button:nth-child(even){animation-delay:2s;margin-top:28px}
+@keyframes flutua{50%{transform:translateY(-12px)}}
+.pote{font-size:6rem;line-height:1.3}
+.bilhete{margin:22px auto;max-width:520px;background:var(--rosa);color:#5c1a44;border-radius:22px;padding:28px;font-weight:700;font-size:1.2rem;box-shadow:0 0 40px #ff8fab88}
+.coracao{position:fixed;pointer-events:none;z-index:11;animation:sobe 1.4s ease-out forwards}
+@keyframes sobe{to{transform:translateY(-110px) scale(1.8);opacity:0}}
+.desejos{list-style:none;font-size:1.15rem}
+.desejos li{padding:14px;border-bottom:1px dashed #ffffff44}
+
+.motivos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.motivos button{min-height:165px;border-radius:20px;border:3px solid var(--ouro);background:linear-gradient(145deg,#a4133c,#5c1a44);color:#fff;font:700 1rem Quicksand,sans-serif;padding:14px;cursor:pointer;transition:transform .3s,background .3s}
+.motivos button:hover{transform:translateY(-6px) rotate(-2deg)}
+.motivos button.virado{background:var(--neve);color:#a4133c;transform:rotate(2deg)}
+.velas{display:flex;justify-content:center;gap:clamp(6px,3vw,28px)}
+.velas button{background:none;border:0;cursor:pointer;font-size:3rem;filter:grayscale(1) brightness(.6);transition:.4s}
+.velas button.acesa{filter:drop-shadow(0 0 18px #ffd166);transform:scale(1.2)}
+.barra{height:26px;border-radius:30px;background:#0006;border:2px solid var(--rosa);overflow:hidden;margin:22px 0}
+.barra div{height:100%;width:0;background:linear-gradient(90deg,#ff8fab,#ffd166);transition:width .3s}
+.lua{font-size:5rem;filter:drop-shadow(0 0 30px #fff6)}
+
+.placar{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.final{padding:30px 0}
+.grandao{width:min(440px,92vw);margin:auto;display:block;filter:drop-shadow(0 0 30px #ff4d6d);animation:bate 1.4s ease-in-out infinite}
+@keyframes bate{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.07)}}
+
+.dupla{width:min(440px,94vw);display:block;margin:20px auto 0;overflow:visible}
+.boneco{animation:ri .5s ease-in-out infinite alternate}
+.boneco.b{animation-delay:.25s}
+@keyframes ri{to{transform:translateY(-8px)}}
+.haha{font:700 14px Quicksand,sans-serif;fill:#ffd166;animation:pisca .7s infinite alternate}
+</style>
+</head>
+<body>
+<canvas id="neve"></canvas>
+<div class="luzes" id="luzes"></div>
+
+<section>
+  <h1>Feliz Natal,<br>Maria!</h1>
+  <p>Um cantinho cheio de luz, carinho e brilho, feito só pra você ✨</p>
+  <p class="moldura-verso" id="digita" aria-live="off"></p>
+  <div class="polaroid">
+    <img id="foto" src="data:image/jpeg;base64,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Rm+HLbneWDqwQegQOW/aGp5BY+i5UqVoEZ0Fzvj04lCphy9n6PxMs8za2eHRz79IPOy33NLPIGHqevDajvsbygwUEJemCdiKLQxWGyqZz9Dv4h8yjHd8xautS4zZ3d9K1rStCtC50udIRghE2R7vQgcYDYnQTbSsW5n0e/u+83VIqEKOjFXTv6UdRyHMrUYNYuVqkqb7VtMk3PMwhnQyxdB95tLwWV0i4jMIoSx4nax+kNAgQWwm+HunI39JsioPCEFlHu8E2ODl6sWpzO+lWuofciqoY4EYfFO0As1W2FuxFLFdNWUZYqMvUIjXg+0DMbhLmYC76SEw6S8JI4BMm3ieCdCgcxxl+cwTYJ24JBWgOB7vBDg2+qyjN99iUk2LV9usDHeY09Em8qrcPcyggRzzDPfpBGyfJAtD35YCxHBoKDu50Y4pkypPWIf5KqZVFXmWd2lz4pfvMcqmdTiB1A0taXN846uviUONhx/egXpODRuxOyJcfhyTMnsERJv/ACQiAuMPv/sScP8AMI/ZEbGSLO506Sgu5KmWEYJVmOtWstS6qGJlxtHRsHn7RKWeEB6S/SdointTMNyQLC3qyuvMICCEvQbwZZus/wAcxtyx4mWdQvSdKNqJdHuyggsxubQqOLB78yv9cWB038/xMzpNvEb/AH7RZrF4/tvLpefinECKXLhvE//aAAwDAQACEAMSAAAQ8sQ4EYYUEMM8MMggs0ggIYoYUoYkkIc8888888cAsk4o4AIYEAcE8888888888MAgY8oggg48wc88888888888o4AYAIgkkEc8888888888888YoI4AgMQE888888888888888kIEIQwE8888888888888888IUQAAE888888888888888888AwAoE888888888888888888skI0E888888888888888888o4AM888888888888888888884gUc888888wM4w888888888AoA888804Ak8oQ888888888oIs88884gsoYssA880ww808oA888880EYocUIo0w84A0Y88oU8880oUIs8UMEY0IsoIUU8IU884c8IAgI88AsYowUMk08IU888MUQokM0AkooYAUMg88AU888AAYgAQQcIwcQAocQ48AU888wUw4Ms4kII4YgQ4gA8o8888oAUIAsoQI8YA0Ek8goo888kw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" alt="Foto da Maria">
+    <p class="script">minha melhor amiga 💗</p>
+  </div>
+  <a class="btn" href="#carta">💌 Abrir minha cartinha</a>
+  <label class="trocar">Trocar a foto<input type="file" id="arquivo" accept="image/*" hidden></label>
+</section>
+
+<section class="poema">
+  <h2>Para a menina que ilumina dezembro</h2>
+  <p>Há quem precise de mil luzes<br>para fazer uma noite brilhar.<br>Você chega, sorri de leve,<br>e a noite aprende o seu lugar.</p>
+  <p>Seus cabelos são céu sem lua,<br>seu olhar, janela acesa no frio,<br>e há no seu jeito uma ternura<br>que aquece até o peito vazio.</p>
+  <p>Mas não é só o que o espelho vê<br>que faz de você um presente raro:<br>é a coragem de tentar de novo,<br>é o esforço que não pede aplauso.</p>
+  <p>Eu rio, implico, faço graça,<br>disfarço o que sinto em brincadeira,<br>mas se o mundo perguntar por você,<br>eu falo com orgulho a noite inteira.</p>
+</section>
+
+<section id="carta">
+  <h2>Uma cartinha pra você</h2>
+  <div class="carta">
+    <p class="script">Minha querida Maria,</p>
+    <p>Se amizade fosse estação, a nossa seria essa noite de dezembro: cheia de luz, de barulho bom e de um calor que não vem do tempo.</p>
+    <p>Eu brinco, eu te perturbo, eu invento moda. Mas por trás de cada zoeira existe alguém te olhando com um orgulho enorme, daqueles que não cabem no peito. <b>Eu te admiro muito. Muito, muito, muito mesmo.</b></p>
+    <p>Você é linda como as coisas que a gente para só pra olhar: delicada feito floco de neve e marcante feito estrela no topo da árvore.</p>
+    <p>E a sua dedicação? Ela é a sua luz mais forte. Enquanto muita gente desiste, você respira fundo e segue. Cada passo seu carrega esforço, vontade e um coração que merece ser reconhecido.</p>
+    <p>Então, quando coisas boas chegarem, não ache que foi demais. Você merece. Merece o que já tem, o que está construindo e os sonhos que ainda nem contou pra ninguém.</p>
+    <p>Se um dia você esquecer o quanto é incrível, volta aqui. Este cantinho vai continuar lembrando por mim.</p>
+    <p class="script">Com todo o carinho do mundo, quem mais te zoa e mais te admira 🎄</p>
+  </div>
+</section>
+
+<section>
+  <h2>Coisas que brilham em você</h2>
+  <div class="cards">
+    <div class="card"><span>🌸</span><h3>Sua beleza</h3><p>Delicada, marcante e toda sua. Nem precisa de enfeite de Natal pra brilhar.</p></div>
+    <div class="card"><span>🌟</span><h3>Sua dedicação</h3><p>Quando você se empenha, dá gosto de ver. Seu esforço fala muito sobre você.</p></div>
+    <div class="card"><span>🧸</span><h3>Seu jeitinho</h3><p>Legal, divertida e fofa. Ter você como amiga é um presentão.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>A árvore da Maria</h2>
+  <p>Toque nos enfeites para descobrir os recadinhos 👇</p>
+  <div class="arvore">
+    <div class="estrela">⭐</div>
+    <div class="andar" style="width:35%"><button>🔴</button></div>
+    <div class="andar" style="width:55%"><button>🎀</button><button>🔔</button></div>
+    <div class="andar" style="width:75%"><button>🍭</button><button>❄️</button><button>🧁</button></div>
+    <div class="andar" style="width:95%"><button>🦌</button><button>💝</button><button>🍪</button><button>⛄</button></div>
+    <div class="tronco"></div>
+  </div>
+  <div id="recado" aria-live="polite">Escolha um enfeite 🎁</div>
+</section>
+
+<section>
+  <h2>Tem um presente pra você</h2>
+  <button class="presente" id="presente" aria-label="Abrir presente">🎁</button>
+  <div id="surpresa">
+    <p class="script" style="font-size:3rem;color:#ffd6e0">Uma amizade pra vida toda!</p>
+    <p>Vale um abraço apertado, muitas risadas, um ombro quando precisar e zoação garantida o ano inteiro 😂💗</p>
+  </div>
+</section>
+
+<section>
+  <h2>A constelação de você</h2>
+  <p>Toque nas estrelas 🌠</p><br>
+  <div class="ceu">
+    <button data-m="Sua beleza é calma e forte, como o brilho que ninguém consegue apagar.">✨ Beleza</button>
+    <button data-m="Você planta esforço em silêncio e um dia o mundo inteiro vai ver as flores.">📚 Dedicação</button>
+    <button data-m="Seu jeito legal transforma um dia comum em lembrança boa.">🌷 Doçura</button>
+    <button data-m="Mesmo cansada, você ainda encontra força. Isso é lindo demais.">🔥 Força</button>
+    <button data-m="Ter você por perto é como chegar em casa numa noite fria.">🏡 Amizade</button>
+  </div>
+  <div class="bilhete" id="estrelaMsg" aria-live="polite">Cada estrela guarda um pedacinho de você 💫</div>
+</section>
+
+<section>
+  <h2>Potinho de carinho</h2>
+  <div class="pote">🫙</div>
+  <button class="btn" id="tirar">💗 Tirar um bilhetinho</button>
+  <div class="bilhete" id="bilhete" aria-live="polite">Tem amor de amiga aqui dentro.</div>
+</section>
+
+<section>
+  <h2>Meus desejos pra você</h2>
+  <ul class="desejos">
+    <li>🕊️ Que a paz deite do seu lado quando o dia pesar.</li>
+    <li>🌻 Que seu esforço floresça em conquistas enormes.</li>
+    <li>🌙 Que seus sonhos percam o medo de acontecer.</li>
+    <li>🧸 Que nunca falte colo, riso e gente sincera.</li>
+    <li>💖 Que você se enxergue com o mesmo encanto com que eu te admiro.</li>
+  </ul>
+</section>
+
+<section class="poema">
+  <div class="lua">🌙</div>
+  <h2>Se eu pudesse te dar o céu</h2>
+  <p>Eu dobraria a noite com cuidado,<br>feito lençol bordado de luar,<br>e prenderia estrela por estrela<br>no caminho por onde você passar.</p>
+  <p>Guardaria o som das tuas risadas<br>num globo de neve, só pra ter<br>um inverno inteiro de alegria<br>quando um dia cinza aparecer.</p>
+  <p>E se o medo bater à tua porta,<br>se a dúvida disser que não dá,<br>lembra: quem já venceu tanta noite<br>tem um sol inteiro pra acordar.</p>
+</section>
+
+<section>
+  <h2>Nove motivos pra te admirar</h2>
+  <p>Toque em cada cartão para virar 💌</p><br>
+  <div class="motivos"><button data-t="Você se dedica de verdade ao que importa.">🌟<br>Motivo 1</button><button data-t="Sua beleza é delicada e marcante.">🌸<br>Motivo 2</button><button data-t="Você é uma amiga que vale ouro.">🤝<br>Motivo 3</button><button data-t="Aguenta minhas brincadeiras (quase sempre).">😂<br>Motivo 4</button><button data-t="Você tenta outra vez quando fica difícil.">💪<br>Motivo 5</button><button data-t="Seu estilo é a fofura em pessoa.">🎀<br>Motivo 6</button><button data-t="Sua companhia deixa o dia leve.">☀️<br>Motivo 7</button><button data-t="Você merece cada conquista sua.">👑<br>Motivo 8</button><button data-t="Você é simplesmente você, e isso basta.">💗<br>Motivo 9</button></div>
+</section>
+
+<section>
+  <h2>Acenda as velinhas</h2>
+  <p>Uma para cada desejo que eu tenho por você</p><br>
+  <div class="velas"><button aria-label="Vela 1">🕯️</button><button aria-label="Vela 2">🕯️</button><button aria-label="Vela 3">🕯️</button><button aria-label="Vela 4">🕯️</button><button aria-label="Vela 5">🕯️</button></div>
+  <div class="bilhete" id="velaMsg" aria-live="polite">Acenda a primeira ✨</div>
+</section>
+
+<section>
+  <h2>Abraço virtual</h2>
+  <p>Toque várias vezes até encher o abraço 🤗</p>
+  <div class="barra"><div id="nivel"></div></div>
+  <button class="btn" id="abraco">🤗 Abraçar</button>
+  <div class="bilhete" id="abracoMsg" aria-live="polite">Abraço carregando...</div>
+</section>
+
+<section class="poema">
+  <h2>E por último</h2>
+  <p>Quando as luzes do Natal se apagarem<br>e dezembro disser que já vai,<br>fica aqui o que não se desmonta:<br>um carinho que de mim não sai.</p>
+  <p>Que o ano te trate com doçura,<br>que a vida te devolva em flor<br>cada gota do teu esforço,<br>cada gesto do teu amor.</p>
+</section>
+
+<section>
+  <h2>Nossas jogatinas 🎮</h2>
+  <p>Tem amizade que se constrói conversando. A nossa também se constrói em partida, com grito, risada e a famosa culpa que nunca é de quem errou.</p><br>
+  <div class="cards">
+    <div class="card"><span>🏆</span><h3>Quando dá bom</h3><p>A gente comemora como se fosse final de campeonato mundial.</p></div>
+    <div class="card"><span>💀</span><h3>Quando dá ruim</h3><p>É zoação na certa, mas logo vem o "bora mais uma".</p></div>
+    <div class="card"><span>🕹️</span><h3>O melhor prêmio</h3><p>Não é vencer. É ter você do outro lado, fazendo qualquer partida valer a pena.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Nosso jeito de se zoar 😜</h2>
+  <div class="carta">
+    <p>A gente se provoca, se cutuca, finge indignação e devolve na mesma moeda. Quem vê de fora pode até achar que é guerra, mas é só o nosso dialeto de carinho.</p>
+    <p>Porque depois de cada zoeira vem a risada, e depois da risada fica a certeza: é com quem a gente confia que dá pra ser bobo desse jeito. E se algum dia uma brincadeira pesar, é só falar, porque você vale muito mais do que qualquer piada.</p>
+  </div>
+</section>
+
+<section class="poema">
+  <h2>Nunca deixe nada te abalar</h2>
+  <p>Você é especial, Maria,<br>não por nunca cair no chão,<br>mas porque levanta com a alma<br>e segue com o coração.</p>
+  <p>Que palavra torta não te dobre,<br>que dia ruim não mude quem és.<br>O vento pode até ser forte,<br>mas você tem raiz nos pés.</p>
+  <p>E quando a força faltar um pouco,<br>não precisa lutar só:<br>me chama, que eu fico contigo<br>até desatar cada nó.</p>
+</section>
+
+<footer>
+  <p class="script" style="font-size:2.6rem">Que o seu Natal seja tão lindo quanto você</p>
+  <p>🎄 ❤️ 🎅 ❤️ 🎄</p>
+<section class="final">
+    <h2>Eu e você</h2>
+    <svg class="grandao" viewBox="0 0 200 180" role="img" aria-label="Coração: eu e Maria, melhores amigos pra sempre">
+      <path d="M100 172C40 128 8 96 8 56C8 28 30 10 55 10C76 10 92 23 100 40C108 23 124 10 145 10C170 10 192 28 192 56C192 96 160 128 100 172Z" fill="#a4133c" stroke="#ffd166" stroke-width="4"/>
+      <g text-anchor="middle" fill="#fffaf5" font-family="Quicksand,sans-serif" font-weight="700">
+        <text x="100" y="62" font-size="26">👧 🤝 🧑</text>
+        <text x="100" y="90" font-size="20">Eu &amp; Maria</text>
+        <text x="100" y="112" font-size="12">amigos e melhores amigos</text>
+        <text x="100" y="132" font-size="15" fill="#ffd166">PRA SEMPRE ♾️</text>
+      </g>
+    </svg>
+  </section>
+<section class="final">
+    <div class="carta">
+      <p>Eu sei que posso ser difícil às vezes. Sei que posso, sei lá, acabar fazendo alguma coisa a qualquer momento. Mas saiba que eu nunca vou deixar de te ajudar, mesmo que me custe muito.</p>
+      <p class="script">Eu amo você. 💗</p>
+    </div>
+    <svg class="dupla" viewBox="0 0 280 195" role="img" aria-label="Dois bonequinhos se zoando e rindo juntos">
+      <g transform="translate(75 0)"><g class="boneco a">
+      <path d="M-37 122V68q0-40 37-40t37 40v54z" fill="#2b1a22"/>
+      <circle cx="0" cy="70" r="32" fill="#ffd9b8"/>
+      <path d="M-18 66q7-9 14 0M4 66q7-9 14 0" fill="none" stroke="#3b1f2b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-15 78h30q-3 18-15 18t-15-18z" fill="#7a1030"/>
+      <circle cx="-22" cy="78" r="5" fill="#ff8fab"/><circle cx="22" cy="78" r="5" fill="#ff8fab"/>
+      <path d="M-22 106h44l10 52h-64z" fill="#ff8fab"/>
+      <path d="M20 116L62 100M-20 116L-40 140M-12 158v24M12 158v24" fill="none" stroke="#ffd9b8" stroke-width="9" stroke-linecap="round"/>
+    </g></g><g transform="translate(205 0)"><g class="boneco b">
+      <circle cx="0" cy="55" r="32" fill="#6b4226"/>
+      <circle cx="0" cy="70" r="32" fill="#ffd9b8"/>
+      <path d="M-18 66q7-9 14 0M4 66q7-9 14 0" fill="none" stroke="#3b1f2b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-15 78h30q-3 18-15 18t-15-18z" fill="#7a1030"/>
+      <circle cx="-22" cy="78" r="5" fill="#ff8fab"/><circle cx="22" cy="78" r="5" fill="#ff8fab"/>
+      <path d="M-22 106h44l10 52h-64z" fill="#23966f"/>
+      <path d="M-20 116L-52 132M20 116L40 92M-12 158v24M12 158v24" fill="none" stroke="#ffd9b8" stroke-width="9" stroke-linecap="round"/>
+    </g></g>
+      <text class="haha" x="8" y="22">HAHAHA!</text>
+      <text class="haha" x="210" y="18">kkkkk</text>
+      <text class="haha" x="118" y="45">bobona! / bobo!</text>
+    </svg>
+    <p>Se zoando hoje, rindo juntos sempre 😂</p>
+  </section>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Luzinhas
+const cores = ['#ff4d6d','#ffd166','#57e3a0','#5ec8ff'];
+for (let i = 0; i < 18; i++) {
+  const l = document.createElement('i');
+  l.style.setProperty('--c', cores[i % 4]);
+  $('luzes').appendChild(l);
+}
+
+// Neve
+const c = $('neve'), x = c.getContext('2d');
+function tamanho(){ c.width = innerWidth; c.height = innerHeight; }
+tamanho(); addEventListener('resize', tamanho);
+const flocos = Array.from({length:110}, () => ({x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*2.8+1, v:Math.random()+.4}));
+(function nevar(){
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle = 'rgba(255,255,255,.8)';
+  for (const f of flocos) {
+    f.y += f.v; f.x += Math.sin(f.y/40)*.4;
+    if (f.y > c.height) { f.y = -5; f.x = Math.random()*c.width; }
+    x.beginPath(); x.arc(f.x,f.y,f.r,0,7); x.fill();
+  }
+  requestAnimationFrame(nevar);
+})();
+
+// Recadinhos da árvore
+const recados = [
+  'Você é muito especial, Maria ❤️',
+  'Seu estilo é uma fofura só 🎀',
+  'Sua dedicação é de aplaudir de pé 👏',
+  'Você deixa os dias mais doces 🍭',
+  'Você é única, igual floco de neve ❄️',
+  'Você é linda por fora e por dentro 🧁',
+  'Nunca duvide de que você é capaz 🦌',
+  'Eu admiro você muito, muito mesmo 💝',
+  'Você merece cada coisa boa que tem 🍪',
+  'Pode contar comigo sempre ⛄'
+];
+document.querySelectorAll('.andar button').forEach((b,i) => {
+  b.setAttribute('aria-label', 'Recadinho ' + (i+1));
+  b.onclick = () => $('recado').textContent = recados[i];
+});
+
+// Presente com chuva de enfeites
+$('presente').onclick = () => {
+  $('surpresa').classList.add('aberto');
+  $('presente').textContent = '🎉';
+  for (let i = 0; i < 45; i++) {
+    const e = document.createElement('div');
+    e.className = 'cai';
+    e.textContent = ['💗','⭐','🎀','🎄','✨'][i % 5];
+    e.style.left = Math.random()*95 + 'vw';
+    e.style.animationDelay = Math.random()*1.5 + 's';
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 5500);
+  }
+};
+
+// Trocar a foto (só na visualização)
+$('arquivo').onchange = e => {
+  const f = e.target.files[0];
+  if (f) $('foto').src = URL.createObjectURL(f);
+};
+
+// Frases que se escrevem sozinhas
+const frases=['Você é luz em noite de Natal ✨','Linda, dedicada e tão especial 🌷','Eu te admiro muito, muito mesmo 💗'];
+let n=0,k=0,dir=1;
+(function digitar(){
+  const t=Array.from(frases[n]); k+=dir;
+  $('digita').textContent=t.slice(0,k).join('');
+  let espera=dir>0?70:30;
+  if(k>=t.length){dir=-1;espera=2200}
+  else if(k<=0){dir=1;n=(n+1)%frases.length}
+  setTimeout(digitar,espera);
+})();
+
+document.querySelectorAll('.ceu button').forEach(b=>b.onclick=()=>$('estrelaMsg').textContent=b.dataset.m);
+
+const bilhetes=['Seu sorriso merece morar em todos os seus dias.','Você é o tipo de pessoa que a vida capricha pra fazer.','Orgulho de você, hoje e sempre.','Você não precisa ser perfeita pra ser admirável.','O mundo fica mais fofo com você nele.','Até te zoando, eu estou na sua torcida.','Você merece um amor enorme, começando pelo seu por você.'];
+let ultimo=-1;
+$('tirar').onclick=()=>{let i;do{i=Math.floor(Math.random()*bilhetes.length)}while(i===ultimo);ultimo=i;$('bilhete').textContent=bilhetes[i]};
+
+// Coraçõezinhos a cada toque
+addEventListener('click',e=>{
+  if(!e.clientX&&!e.clientY)return;
+  const h=document.createElement('span');
+  h.className='coracao';h.textContent=['💗','💖','✨','🌸'][Math.floor(Math.random()*4)];
+  h.style.left=e.clientX-10+'px';h.style.top=e.clientY-15+'px';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),1400);
+});
+
+const motivos=['Você se dedica de verdade ao que importa.','Sua beleza é delicada e marcante.','Você é uma amiga que vale ouro.','Aguenta minhas brincadeiras (quase sempre).','Você tenta outra vez quando fica difícil.','Seu estilo é a fofura em pessoa.','Sua companhia deixa o dia leve.','Você merece cada conquista sua.','Você é simplesmente você, e isso basta.'];
+document.querySelectorAll('.motivos button').forEach((b,i)=>{const frente=b.innerHTML;b.onclick=()=>{const v=b.classList.toggle('virado');b.innerHTML=v?motivos[i]:frente}});
+
+const desejos=['Que você tenha paz.','Que você tenha saúde.','Que seus sonhos se realizem.','Que você nunca duvide do seu valor.','Que a nossa amizade dure muito.'];
+const velas=document.querySelectorAll('.velas button');
+velas.forEach(v=>v.onclick=()=>{
+  v.classList.add('acesa');
+  const t=document.querySelectorAll('.velas .acesa').length;
+  $('velaMsg').textContent=t===velas.length?'Todas acesas! Que cada desejo encontre você 🌟':desejos[t-1];
+});
+
+let amor=0;
+$('abraco').onclick=()=>{
+  amor=Math.min(100,amor+10);
+  $('nivel').style.width=amor+'%';
+  $('abracoMsg').textContent=amor<100?amor+'% de abraço...':'Abraço completo! Aperta forte, Maria 🫂💗';
+};
+</script>
+</body>
+</html>
